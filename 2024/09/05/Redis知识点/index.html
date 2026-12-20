@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Redis知识点 | 悠攸涵泳</title><meta name="author" content="youyouhangyong"><meta name="copyright" content="youyouhangyong"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="仅作为个人纪录">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Redis知识点">
-<meta property="og:url" content="https://youyouhangyong.github.io/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/index.html">
+<meta property="og:url" content="https://yyhy.fun/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/index.html">
 <meta property="og:site_name" content="悠攸涵泳">
 <meta property="og:description" content="仅作为个人纪录">
 <meta property="og:locale" content="zh_CN">
@@ -11,13 +11,13 @@
 <meta property="article:author" content="youyouhangyong">
 <meta property="article:tag" content="Redis">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://s21.ax1x.com/2024/08/28/pAACWeH.jpg"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://youyouhangyong.github.io/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.9.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+<meta name="twitter:image" content="https://s21.ax1x.com/2024/08/28/pAACWeH.jpg"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://yyhy.fun/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.9.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.19/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
   root: '/',
   algolia: undefined,
   localSearch: undefined,
   translate: undefined,
   noticeOutdate: undefined,
-  highlight: {"plugin":"prismjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
   copy: {
     success: '复制成功',
     error: '复制错误',
@@ -145,88 +145,72 @@
       }
     }
     detectApple()
-    })(window)</script><link rel="stylesheet" href="/static/css/vs.css"><link rel="stylesheet" href="/font/font.css"><link rel="stylesheet" href="/js/prism/prism.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="悠攸涵泳" type="application/atom+xml">
-</head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s21.ax1x.com/2024/08/28/pAAMLo6.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">13</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page group hide" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/toolbox/"><i class="fa-fw fas fa-toolbox"></i><span> 工具箱</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://s21.ax1x.com/2024/08/28/pAACWeH.jpg')"><nav id="nav"><span id="blog-info"><a href="/" title="悠攸涵泳"><span class="site-name">悠攸涵泳</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page group hide" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/toolbox/"><i class="fa-fw fas fa-toolbox"></i><span> 工具箱</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">Redis知识点</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-09-05T05:51:01.000Z" title="发表于 2024-09-05 13:51:01">2024-09-05</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2024-09-05T06:12:15.878Z" title="更新于 2024-09-05 14:12:15">2024-09-05</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E9%9D%A2%E8%AF%95/">面试</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="Redis知识点"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h5 id="仅作为个人学习纪录">仅作为个人学习纪录</h5>
-<p><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1yT411H7YK">原视频</a></p>
-<h1>Redis</h1>
-<h4 id="Redis的使用场景：">Redis的使用场景：</h4>
-<p><strong>缓存</strong>$\Rightarrow$ 缓存穿透、缓存击穿、缓存雪崩、双写一致、持久化、数据过期策略、数据淘汰策略</p>
+    })(window)</script><link rel="stylesheet" href="/static/css/vs.css"><script>window.meting_api='https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r';</script><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="悠攸涵泳" type="application/atom+xml">
+</head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s21.ax1x.com/2024/08/28/pAAMLo6.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">12</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">13</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page group hide" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/toolbox/"><i class="fa-fw fas fa-toolbox"></i><span> 工具箱</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://s21.ax1x.com/2024/08/28/pAACWeH.jpg')"><nav id="nav"><span id="blog-info"><a href="/" title="悠攸涵泳"><span class="site-name">悠攸涵泳</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page group hide" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/toolbox/"><i class="fa-fw fas fa-toolbox"></i><span> 工具箱</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">Redis知识点</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-09-05T05:51:01.000Z" title="发表于 2024-09-05 13:51:01">2024-09-05</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2024-09-05T06:12:15.878Z" title="更新于 2024-09-05 14:12:15">2024-09-05</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E9%9D%A2%E8%AF%95/">面试</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="Redis知识点"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h5 id="仅作为个人学习纪录"><a href="#仅作为个人学习纪录" class="headerlink" title="仅作为个人学习纪录"></a>仅作为个人学习纪录</h5><p><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1yT411H7YK">原视频</a></p>
+<h1 id="Redis"><a href="#Redis" class="headerlink" title="Redis"></a>Redis</h1><h4 id="Redis的使用场景："><a href="#Redis的使用场景：" class="headerlink" title="Redis的使用场景："></a>Redis的使用场景：</h4><p><strong>缓存</strong>$\Rightarrow$ 缓存穿透、缓存击穿、缓存雪崩、双写一致、持久化、数据过期策略、数据淘汰策略</p>
 <p><strong>分布式锁</strong>$\Rightarrow$ setnx、redisson</p>
 <p><strong>消息队列、延时队列</strong>$\Rightarrow$ Redis数据类型的选择</p>
-<h4 id="名词解释">名词解释</h4>
-<p><strong>缓存穿透：</strong> 查询一个一定<strong>不存在</strong>的数据，MySQL查询不到数据也不会写入缓存，就会导致每次请求都查数据库。（常常发生在恶意攻击中）<strong>解决方法：布隆过滤器</strong></p>
+<h4 id="名词解释"><a href="#名词解释" class="headerlink" title="名词解释"></a>名词解释</h4><p><strong>缓存穿透：</strong> 查询一个一定<strong>不存在</strong>的数据，MySQL查询不到数据也不会写入缓存，就会导致每次请求都查数据库。（常常发生在恶意攻击中）<strong>解决方法：布隆过滤器</strong></p>
 <p><strong>缓存击穿：</strong> 一个热点数据设置了过期时间的key，缓存在某个时间点过期的时候，恰好这时间点对这个Key有大量的并发请求过来，这个时候大并发的请求可能会瞬间把 DB 压垮。<strong>解决方法：互斥锁(强一致)、逻辑过期（高可用）</strong></p>
-<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="hcjc.png" alt=""></p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/hcjc.png"></p>
 <p><strong>缓存雪崩：</strong> 设置缓存时采用了相同的过期时间，导致缓存在某一时刻同时失效，请求全部转发到DB，DB 瞬时压力过重雪崩。与缓存击穿的区别：雪崩是很多key，击穿是某一个key缓存。<strong>解决方法：给不同key添加随机过期时间、利用Redis集群、给缓存业务添加降级限流策略、添加多级缓存</strong></p>
 <p><strong>双写一致：</strong> 缓存和数据库的数据要保持一致。<strong>解决方法：阿里的canal组件（异步，短暂延时）、Redis读写锁（强一致）</strong></p>
-<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="sxyz.png" alt=""></p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/sxyz.png"></p>
 <p><strong>持久化：</strong> 两种持久化方法RDB 和AOF。<a target="_blank" rel="noopener" href="https://segmentfault.com/a/1190000044652257">了解更多</a></p>
 <ul>
-<li>
-<p>RDB：将当前内存中的数据快照（snapshot）保存到硬盘的过程</p>
+<li><p>RDB：将当前内存中的数据快照（snapshot）保存到硬盘的过程</p>
 </li>
-<li>
-<p>AOF：持续地保存服务器上的所有修改操作</p>
+<li><p>AOF：持续地保存服务器上的所有修改操作</p>
 </li>
 </ul>
 <p><strong>数据过期策略：</strong> Redis对数据设置数据的有效时间，数据过期以后，就需要将数据从内存中删除，可以按照不同的规则进行删除，这种删除规则就是数据过期策略。</p>
 <p><strong>Redis是两种策略配合使用</strong></p>
 <ul>
-<li>
-<p>惰性删除：设置该key过期时间后，我们不去管它，当需要该key时，我们再检查是否过期，如果过期，我们就删掉它，反之返回key。（有可能过期了，没人访问，将永久在内存中）</p>
+<li><p>惰性删除：设置该key过期时间后，我们不去管它，当需要该key时，我们再检查是否过期，如果过期，我们就删掉它，反之返回key。（有可能过期了，没人访问，将永久在内存中）</p>
 </li>
-<li>
-<p>定期删除：每隔一段时间，我们就对一些key进行检查，删除里面过期的key,直到检查所有的key</p>
+<li><p>定期删除：每隔一段时间，我们就对一些key进行检查，删除里面过期的key,直到检查所有的key</p>
 <ul>
-<li>
-<p>SLOW模式：定时任务，执行频率默认为10hz,每次不超过25ms.</p>
+<li><p>SLOW模式：定时任务，执行频率默认为10hz,每次不超过25ms.</p>
 </li>
-<li>
-<p>FAST模式：执行频率不固定，但两次间隔不低于2ms,每次耗时不超过1ms</p>
+<li><p>FAST模式：执行频率不固定，但两次间隔不低于2ms,每次耗时不超过1ms</p>
 </li>
 </ul>
 </li>
 </ul>
 <p><strong>数据淘汰策略：</strong> 当Redis中内存不够用时，此时在向Redis中添加新的Key,那么Redis就会按照某种规则将内存中的数据删除掉。这种数据的删除规则就是数据淘汰策略。</p>
-<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="sjttcl.png" alt=""></p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/sjttcl.png"></p>
 <p>如果业务明显的冷热数据之分，建议优先使用 allkeys-lru 策略。</p>
 <p>如果数据的访问频率差别不大，建议使用allkeys-random, 随机选择淘汰。</p>
 <p>如果业务有置顶需求，可以使用volatile-lru策略，同时置顶数据不设置过期时间。</p>
 <p>如果业务之中有端时高频访问的数据，可以使用allkeys-lfu或volatile-lfu策略。</p>
-<p>**分布式锁：**在redis中提供了一个命令setnx(SET if not exists)来获取锁。</p>
-<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="fbss.png" alt=""></p>
+<p><strong>分布式锁：</strong>在redis中提供了一个命令setnx(SET if not exists)来获取锁。</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/fbss.png"></p>
 <p><strong>Redis集群方案：</strong></p>
 <ul>
-<li>
-<p>主从复制：如果需要提高Redis的并发能力，就需要<strong>搭建主从集群，实现读写分离</strong>。</p>
+<li><p>主从复制：如果需要提高Redis的并发能力，就需要<strong>搭建主从集群，实现读写分离</strong>。</p>
 <p>主从同步的数据的流程有两种：</p>
 <ul>
-<li>全量同步
-<ul>
-<li><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="qltb.png" alt=""></li>
+<li>全量同步<ul>
+<li><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/qltb.png"></li>
 </ul>
 </li>
-<li>增量同步
-<ul>
-<li><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="zltb.png" alt=""></li>
+<li>增量同步<ul>
+<li><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/zltb.png"></li>
 </ul>
 </li>
 </ul>
 </li>
-<li>
-<p>哨兵模式：Redis提供了哨兵机制来实现主从集群的自动故障恢复。</p>
-<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="sbdzy.png" alt=""></p>
+<li><p>哨兵模式：Redis提供了哨兵机制来实现主从集群的自动故障恢复。</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/sbdzy.png"></p>
 </li>
-<li>
-<p>分片集群：</p>
-<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="fpjqjg.png" alt=""></p>
-<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="fpjqsjdq.png" alt=""></p>
+<li><p>分片集群：</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/fpjqjg.png"></p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/fpjqsjdq.png"></p>
 </li>
 </ul>
-<p><strong>I/O多路复用模型：</strong> 实现了高效的网络请求。能够在单线程的情况下处理高并发的请求，主要得益于其使用的I/O多路复用技术。I/O多路复用技术允许单个线程高效地处理多个套接字的I/O操作，而不需要为每个套接字创建一个独立的线程。</p>
+<p><strong>I&#x2F;O多路复用模型：</strong> 实现了高效的网络请求。能够在单线程的情况下处理高并发的请求，主要得益于其使用的I&#x2F;O多路复用技术。I&#x2F;O多路复用技术允许单个线程高效地处理多个套接字的I&#x2F;O操作，而不需要为每个套接字创建一个独立的线程。</p>
 <hr>
-<h1>Redis相关面试题</h1>
-<blockquote>
+<h1 id="Redis相关面试题"><a href="#Redis相关面试题" class="headerlink" title="Redis相关面试题"></a>Redis相关面试题</h1><blockquote>
 <p><strong>面试官</strong>：什么是缓存穿透 ? 怎么解决 ?</p>
 <p><strong>候选人</strong>：</p>
 <p>嗯~~，我想一下</p>
@@ -237,7 +221,7 @@
 <p>嗯，是这样~</p>
 <p>布隆过滤器主要是用于检索一个元素是否在一个集合中。我们当时使用的是redisson实现的布隆过滤器。</p>
 <p>它的底层主要是先去初始化一个比较大数组，里面存放的二进制0或1。在一开始都是0，当一个key来了之后经过3次hash计算，模于数组长度找到数据的下标然后把数组中原来的0改为1，这样的话，三个数组的位置就能标明一个key的存在。查找的过程也是一样的。</p>
-<p>当然是有缺点的，布隆过滤器有可能会产生一定的误判，我们一般可以<strong>设置这个误判率，大概不会超过5%</strong>，其实这个误判是必然存在的，要不就得增加数组的长度，其实已经算是很划分了，5%以内的误判率一般的项目也能接受，不至于高并发下压倒数据库。</p>
+<p>当然是有缺点的，布隆过滤器有可能会产生一定的误判，我们一般可以**设置这个误判率，大概不会超过5%**，其实这个误判是必然存在的，要不就得增加数组的长度，其实已经算是很划分了，5%以内的误判率一般的项目也能接受，不至于高并发下压倒数据库。</p>
 <p><strong>面试官</strong>：什么是缓存击穿 ? 怎么解决 ?</p>
 <p><strong>候选人</strong>：</p>
 <p>嗯！！</p>
@@ -273,7 +257,7 @@
 <p>AOF的含义是追加文件，当redis操作写命令的时候，都会存储这个文件中，当redis实例宕机恢复数据的时候，会从这个文件中再次执行一遍命令来恢复数据</p>
 <p><strong>面试官</strong>：这两种方式，哪种恢复的比较快呢？</p>
 <p><strong>候选人</strong>：RDB因为是二进制文件，在保存的时候体积也是比较小的，它恢复的比较快，但是它有可能会丢数据，我们通常在项目中也会使用AOF来恢复数据，虽然AOF恢复的速度慢一些，但是它丢数据的风险要小很多，在AOF文件中可以设置刷盘策略，我们当时设置的就是每秒批量写入一次命令</p>
-<p><strong>面试官</strong>：Redis的数据过期策略有哪些 ?</p>
+<p><strong>面试官</strong>：Redis的数据过期策略有哪些 ? </p>
 <p><strong>候选人</strong>：</p>
 <p>嗯~，在redis中提供了两种数据过期删除策略</p>
 <p>第一种是惰性删除，在设置该key过期时间后，我们不去管它，当需要该key时，我们在检查其是否过期，如果过期，我们就删掉它，反之返回该key。</p>
@@ -284,7 +268,7 @@
 <li>FAST模式执行频率不固定，每次事件循环会尝试执行，但两次间隔不低于2ms，每次耗时不超过1ms</li>
 </ul>
 <p>Redis的过期删除策略：<strong>惰性删除 + 定期删除</strong>两种策略进行配合使用。</p>
-<p><strong>面试官</strong>：Redis的数据淘汰策略有哪些 ?</p>
+<p><strong>面试官</strong>：Redis的数据淘汰策略有哪些 ? </p>
 <p><strong>候选人</strong>：</p>
 <p>嗯，这个在redis中提供了很多种，默认是noeviction，不删除任何数据，内部不足直接报错</p>
 <p>是可以在redis的配置文件中进行设置的，里面有两个非常重要的概念，一个是LRU，另外一个是LFU</p>
@@ -298,7 +282,7 @@
 <p><strong>面试官</strong>：Redis的内存用完了会发生什么？</p>
 <p><strong>候选人</strong>：</p>
 <p>嗯~，这个要看redis的数据淘汰策略是什么，如果是默认的配置，redis内存用完以后则直接报错。我们当时设置的 allkeys-lru 策略。把最近最常访问的数据留在缓存中。</p>
-<p><strong>面试官</strong>：Redis分布式锁如何实现 ?</p>
+<p><strong>面试官</strong>：Redis分布式锁如何实现 ? </p>
 <p><strong>候选人</strong>：嗯，在redis中提供了一个命令setnx(SET if not exists)</p>
 <p>由于redis的单线程的，用了命令之后，只能有一个客户端对某一个key设置值，在没有过期或删除key的时候是其他客户端是不能设置这个key的</p>
 <p><strong>面试官</strong>：好的，那你如何控制Redis实现分布式锁有效时长呢？</p>
@@ -312,8 +296,8 @@
 <p>我们可以利用redisson提供的红锁来解决这个问题，它的主要作用是，不能只在一个redis实例上创建锁，应该是在多个redis实例上创建锁，并且要求在大多数redis节点上都成功创建锁，红锁中要求是redis的节点数量要过半。这样就能避免线程1加锁成功后master节点宕机导致线程2成功加锁到新的master节点上的问题了。</p>
 <p>但是，如果使用了红锁，因为需要同时在多个节点上都添加锁，性能就变的很低了，并且运维维护成本也非常高，所以，我们一般在项目中也不会直接使用红锁，并且官方也暂时废弃了这个红锁</p>
 <p><strong>面试官</strong>：好的，如果业务非要保证数据的强一致性，这个该怎么解决呢？</p>
-<p>**候选人：**嗯~，redis本身就是支持高可用的，做到强一致性，就非常影响性能，所以，如果有强一致性要求高的业务，建议使用zookeeper实现的分布式锁，它是可以保证强一致性的。</p>
-<p><strong>面试官</strong>：Redis集群有哪些方案, 知道嘛 ?</p>
+<p><strong>候选人：</strong>嗯~，redis本身就是支持高可用的，做到强一致性，就非常影响性能，所以，如果有强一致性要求高的业务，建议使用zookeeper实现的分布式锁，它是可以保证强一致性的。</p>
+<p><strong>面试官</strong>：Redis集群有哪些方案, 知道嘛 ? </p>
 <p><strong>候选人</strong>：嗯~~，在Redis中提供的集群方案总共有三种：主从复制、哨兵模式、Redis分片集群</p>
 <p><strong>面试官</strong>：那你来介绍一下主从同步</p>
 <p><strong>候选人</strong>：嗯，是这样的，单节点Redis的并发能力是有上限的，要进一步提高Redis的并发能力，可以搭建主从集群，实现读写分离。一般都是一主多从，主节点负责写数据，从节点负责读数据，主节点写入数据之后，需要把数据同步到从节点中</p>
@@ -345,14 +329,14 @@
 <p>嗯，这个有几个原因吧~~~</p>
 <p>1、完全基于内存的，C语言编写</p>
 <p>2、采用单线程，避免不必要的上下文切换可竞争条件</p>
-<p>3、使用多路I/O复用模型，非阻塞IO</p>
+<p>3、使用多路I&#x2F;O复用模型，非阻塞IO</p>
 <p>例如：bgsave 和 bgrewriteaof  都是在<strong>后台</strong>执行操作，不影响主线程的正常使用，不会产生阻塞</p>
-<p><strong>面试官</strong>：能解释一下I/O多路复用模型？</p>
-<p><strong>候选人</strong>：嗯~~，I/O多路复用是指利用单个线程来同时监听多个Socket ，并在某个Socket可读、可写时得到通知，从而避免无效的等待，充分利用CPU资源。目前的I/O多路复用都是采用的epoll模式实现，它会在通知用户进程Socket就绪的同时，把已就绪的Socket写入用户空间，不需要挨个遍历Socket来判断是否就绪，提升了性能。</p>
-<p>其中Redis的网络模型就是使用I/O多路复用结合事件的处理器来应对多个Socket请求，比如，提供了连接应答处理器、命令回复处理器，命令请求处理器；</p>
+<p><strong>面试官</strong>：能解释一下I&#x2F;O多路复用模型？</p>
+<p><strong>候选人</strong>：嗯~~，I&#x2F;O多路复用是指利用单个线程来同时监听多个Socket ，并在某个Socket可读、可写时得到通知，从而避免无效的等待，充分利用CPU资源。目前的I&#x2F;O多路复用都是采用的epoll模式实现，它会在通知用户进程Socket就绪的同时，把已就绪的Socket写入用户空间，不需要挨个遍历Socket来判断是否就绪，提升了性能。</p>
+<p>其中Redis的网络模型就是使用I&#x2F;O多路复用结合事件的处理器来应对多个Socket请求，比如，提供了连接应答处理器、命令回复处理器，命令请求处理器；</p>
 <p>在Redis6.0之后，为了提升更好的性能，在命令回复处理器使用了多线程来处理回复事件，在命令请求处理器中，将命令的转换使用了多线程，增加命令转换速度，在命令执行的时候，依然是单线程</p>
 </blockquote>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="https://youyouhangyong.github.io">youyouhangyong</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://youyouhangyong.github.io/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/">https://youyouhangyong.github.io/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://youyouhangyong.github.io" target="_blank">悠攸涵泳</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Redis/">Redis</a></div><div class="post_share"><div class="social-share" data-image="https://s21.ax1x.com/2024/08/28/pAACWeH.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2024/08/22/%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA3D%E6%A8%A1%E5%9E%8B%E5%9C%A8%E8%87%AA%E5%B7%B1%E5%8D%9A%E5%AE%A2%E9%87%8C/" title="创建一个3D模型在自己博客里"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s21.ax1x.com/2024/08/28/pAACWeH.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">创建一个3D模型在自己博客里</div></div></a></div><div class="next-post pull-right"><a href="/2026/04/14/%E5%88%86%E4%BA%AB%E5%9B%BE%E7%89%87/" title="分享图片？？？"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s21.ax1x.com/2024/08/28/pAACWeH.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">分享图片？？？</div></div></a></div></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="gitalk-container"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s21.ax1x.com/2024/08/28/pAAMLo6.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">youyouhangyong</div><div class="author-info__description">基于Hexo的个人博客</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">13</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/youyouhangyong"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/youyouhangyong" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:youyouhangyong@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">这是我的博客</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%BB%85%E4%BD%9C%E4%B8%BA%E4%B8%AA%E4%BA%BA%E5%AD%A6%E4%B9%A0%E7%BA%AA%E5%BD%95"><span class="toc-number">1.</span> <span class="toc-text">仅作为个人学习纪录</span></a></li></ol></li></ol></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link"><span class="toc-number"></span> <span class="toc-text">Redis</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#Redis%E7%9A%84%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%9A"><span class="toc-number"></span> <span class="toc-text">Redis的使用场景：</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%90%8D%E8%AF%8D%E8%A7%A3%E9%87%8A"><span class="toc-number"></span> <span class="toc-text">名词解释</span></a></li></ol></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link"><span class="toc-number"></span> <span class="toc-text">Redis相关面试题</span></a></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/14/%E5%88%86%E4%BA%AB%E5%9B%BE%E7%89%87/" title="分享图片？？？">分享图片？？？</a><time datetime="2026-04-14T10:48:42.000Z" title="发表于 2026-04-14 18:48:42">2026-04-14</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/" title="Redis知识点">Redis知识点</a><time datetime="2024-09-05T05:51:01.000Z" title="发表于 2024-09-05 13:51:01">2024-09-05</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2024/08/22/%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA3D%E6%A8%A1%E5%9E%8B%E5%9C%A8%E8%87%AA%E5%B7%B1%E5%8D%9A%E5%AE%A2%E9%87%8C/" title="创建一个3D模型在自己博客里">创建一个3D模型在自己博客里</a><time datetime="2024-08-22T08:19:17.000Z" title="发表于 2024-08-22 16:19:17">2024-08-22</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2024/08/21/Perlin%E5%99%AA%E5%A3%B0/" title="Perlin噪声">Perlin噪声</a><time datetime="2024-08-21T11:52:00.000Z" title="发表于 2024-08-21 19:52:00">2024-08-21</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2024/08/13/%E4%BD%BF%E7%94%A8Unity%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E7%B1%BB%E4%BC%BCMC%E7%9A%84%E6%B8%B8%E6%88%8F%E5%9C%BA%E6%99%AF%EF%BC%88%E4%B8%80%EF%BC%89/" title="使用Unity创建一个类似MC的游戏场景（一）">使用Unity创建一个类似MC的游戏场景（一）</a><time datetime="2024-08-13T11:58:37.000Z" title="发表于 2024-08-13 19:58:37">2024-08-13</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('https://s21.ax1x.com/2024/08/28/pAACWeH.jpg')"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By youyouhangyong</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div><!-- 在footer中插入Three.js渲染容器--><div id="threejs-container" style="position: fixed; bottom: 30px; right: 45px; width: 200px; height: 300px; z-index: 1000;"></div><!-- CSS to hide on mobile devices--><style>@media only screen and (max-width: 810px) {
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="https://yyhy.fun">youyouhangyong</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://yyhy.fun/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/">https://yyhy.fun/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://yyhy.fun" target="_blank">悠攸涵泳</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Redis/">Redis</a></div><div class="post_share"><div class="social-share" data-image="https://s21.ax1x.com/2024/08/28/pAACWeH.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-full"><a href="/2024/08/22/%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA3D%E6%A8%A1%E5%9E%8B%E5%9C%A8%E8%87%AA%E5%B7%B1%E5%8D%9A%E5%AE%A2%E9%87%8C/" title="创建一个3D模型在自己博客里"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s21.ax1x.com/2024/08/28/pAACWeH.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">创建一个3D模型在自己博客里</div></div></a></div></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="gitalk-container"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s21.ax1x.com/2024/08/28/pAAMLo6.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">youyouhangyong</div><div class="author-info__description">基于Hexo的个人博客</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">12</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">13</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/youyouhangyong"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/youyouhangyong" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:youyouhangyong@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">这是我的博客</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%BB%85%E4%BD%9C%E4%B8%BA%E4%B8%AA%E4%BA%BA%E5%AD%A6%E4%B9%A0%E7%BA%AA%E5%BD%95"><span class="toc-number">1.</span> <span class="toc-text">仅作为个人学习纪录</span></a></li></ol></li></ol></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Redis"><span class="toc-number"></span> <span class="toc-text">Redis</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#Redis%E7%9A%84%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%9A"><span class="toc-number"></span> <span class="toc-text">Redis的使用场景：</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%90%8D%E8%AF%8D%E8%A7%A3%E9%87%8A"><span class="toc-number"></span> <span class="toc-text">名词解释</span></a></li></ol></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Redis%E7%9B%B8%E5%85%B3%E9%9D%A2%E8%AF%95%E9%A2%98"><span class="toc-number"></span> <span class="toc-text">Redis相关面试题</span></a></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2024/09/05/Redis%E7%9F%A5%E8%AF%86%E7%82%B9/" title="Redis知识点">Redis知识点</a><time datetime="2024-09-05T05:51:01.000Z" title="发表于 2024-09-05 13:51:01">2024-09-05</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2024/08/22/%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA3D%E6%A8%A1%E5%9E%8B%E5%9C%A8%E8%87%AA%E5%B7%B1%E5%8D%9A%E5%AE%A2%E9%87%8C/" title="创建一个3D模型在自己博客里">创建一个3D模型在自己博客里</a><time datetime="2024-08-22T08:19:17.000Z" title="发表于 2024-08-22 16:19:17">2024-08-22</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2024/08/21/Perlin%E5%99%AA%E5%A3%B0/" title="Perlin噪声">Perlin噪声</a><time datetime="2024-08-21T11:52:00.000Z" title="发表于 2024-08-21 19:52:00">2024-08-21</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2024/08/13/%E4%BD%BF%E7%94%A8Unity%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E7%B1%BB%E4%BC%BCMC%E7%9A%84%E6%B8%B8%E6%88%8F%E5%9C%BA%E6%99%AF%EF%BC%88%E4%B8%80%EF%BC%89/" title="使用Unity创建一个类似MC的游戏场景（一）">使用Unity创建一个类似MC的游戏场景（一）</a><time datetime="2024-08-13T11:58:37.000Z" title="发表于 2024-08-13 19:58:37">2024-08-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2023/07/29/%E5%9B%BE%E5%83%8F%E8%A1%A8%E7%A4%BA%E5%92%8C%E5%9B%BE%E5%83%8F%E5%A2%9E%E5%BC%BA%EF%BC%88%E4%BA%8C%EF%BC%89/" title="图像表示和图像增强（二）">图像表示和图像增强（二）</a><time datetime="2023-07-29T05:44:48.000Z" title="发表于 2023-07-29 13:44:48">2023-07-29</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('https://s21.ax1x.com/2024/08/28/pAACWeH.jpg')"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By youyouhangyong</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div><!-- 在footer中插入Three.js渲染容器--><div id="threejs-container" style="position: fixed; bottom: 30px; right: 45px; width: 200px; height: 300px; z-index: 1000;"></div><!-- CSS to hide on mobile devices--><style>@media only screen and (max-width: 810px) {
   #threejs-container {
     display: none;
   }
@@ -463,11 +447,11 @@ if ('Gitalk' === 'Gitalk' || !true) {
   function loadOtherComment () {
     loadGitalk()
   }
-}</script></div><script async data-pjax src="/static/js/threejs-model.js"></script><script async src="/js/prism/prism.js"></script><div class="aplayer no-destroy" data-id="12537695373" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="false" data-lrcType="-1"> </div><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+}</script></div><script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script><script defer data-pjax src="/static/js/threejs-model.js"></script><div class="aplayer no-destroy" data-id="12537695373" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="false" data-lrcType="-1"> </div><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
 POWERMODE.shake = true;
 POWERMODE.mobile = true;
 document.body.addEventListener('input', POWERMODE);
-</script><script id="click-show-text" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/click-show-text.min.js" data-mobile="true" data-text="富强,民主,文明,和谐,自由,平等,公正,法治,爱国,敬业,诚信,友善" data-fontsize="15px" data-random="true" async="async"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/metingjs/dist/Meting.min.js"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js"></script><script>let pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+</script><script id="click-show-text" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/dist/click-show-text.min.js" data-mobile="true" data-text="富强,民主,文明,和谐,自由,平等,公正,法治,爱国,敬业,诚信,友善" data-fontsize="15px" data-random="true" async="async"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/metingjs/dist/Meting.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js"></script><script>let pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
 
 var pjax = new Pjax({
   elements: 'a:not([target="_blank"])',
